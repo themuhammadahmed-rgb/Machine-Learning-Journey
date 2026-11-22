@@ -1,4 +1,6 @@
 # Import confusion matrix
+from sklearn.neighbors import KNeighborsClassifier
+
 import aklearn.metrices from classification_report, confusion_matrix
 
 knn = KNeighborsClassifier(n_neighbors=6)
@@ -10,5 +12,5 @@ knn.fit(X_train,y_train)
 y_pred = knn.predict(X_test)
 
 # Generate the confusion matrix and classification report
-print(____(____, ____))
-print(____(____, ____))
+print(confusion_matrix(y_test, y_pred))
+print(classification_report(y_test, y_pred))
