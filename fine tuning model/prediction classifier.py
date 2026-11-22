@@ -1,12 +1,11 @@
-# Import confusion matrix
+# Import necessary modules
 from sklearn.neighbors import KNeighborsClassifier
-
-import aklearn.metrices from classification_report, confusion_matrix
+from sklearn.metrics import classification_report, confusion_matrix
 
 knn = KNeighborsClassifier(n_neighbors=6)
 
 # Fit the model to the training data
-knn.fit(X_train,y_train)
+knn.fit(X_train, y_train)
 
 # Predict the labels of the test data: y_pred
 y_pred = knn.predict(X_test)
