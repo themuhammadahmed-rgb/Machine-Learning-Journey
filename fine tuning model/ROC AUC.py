@@ -1,11 +1,11 @@
 # Import roc_auc_score
-____
+from sklearn.metrics import roc_auc_score, confusion_matrix, classification_report
 
 # Calculate roc_auc_score
-print(____(____, ____))
+print(roc_auc_score(y_test, y_pred_probs))
 
 # Calculate the confusion matrix
-print(____(____, ____))
+print(confusion_matrix(y_test, y_pred))
 
 # Calculate the classification report
-print(____(____, ____))
+print(classification_report(y_test, y_pred))
