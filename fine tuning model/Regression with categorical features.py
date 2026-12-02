@@ -1,14 +1,14 @@
 # Create X and y
-X = ____
-y = ____
+X = music_dummies.drop("popularity",axis=1).values
+y = music_dummies["popularity"].values
 
 # Instantiate a ridge model
-ridge = ____
+ridge = Ridge(alpha=0.2)
 
 # Perform cross-validation
-scores = ____(____, ____, ____, cv=kf, scoring="____")
+scores = cross_val_score(ridge, X, y, cv=kf, scoring="neg_mean_squared_error")
 
 # Calculate RMSE
-rmse = np.____(____)
+rmse = np.sqrt(-scores)
 print("Average RMSE: {}".format(np.mean(rmse)))
 print("Standard Deviation of the target array: {}".format(np.std(y)))
