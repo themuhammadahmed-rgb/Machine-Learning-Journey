@@ -1,13 +1,17 @@
+
 # Import modules
-from sklearn.imputer import SimpleImputer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
 from sklearn.neighbors import KNeighborsClassifier
 
 # Instantiate an imputer
 imputer = SimpleImputer()
 
 # Instantiate a knn model
-knn = KNeighborsClassifier|()
+knn = KNeighborsClassifier(n_neighbors=3)
 
 # Build steps for the pipeline
-steps = [("imputation", imputer), 
-         ("knn", knn)]
+steps = [
+    ("imputer", imputer),
+    ("knn", knn)
+]
