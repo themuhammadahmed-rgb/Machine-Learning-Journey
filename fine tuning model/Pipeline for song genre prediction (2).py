@@ -1,13 +1,13 @@
-steps = [("imputer", imp_mean),
-        ("knn", knn)]
+# Import StandardScaler
+from sklearn import StandardScaler
 
-# Create the pipeline
+# Create pipeline steps
+steps = [("scaler", StandardScaler()),
+         ("lasso", Lasso(alpha=0.5))]
+
+# Instantiate the pipeline
 pipeline = Pipeline(steps)
+pipeline.fit(X_train, y_train)
 
-# Fit the pipeline to the training data
-pipeline.fit(X_train,y_train)
-
-# Make predictions on the test set
-y_pred = pipeline.predict(X_test)
-# Print the confusion matrix
-print(confusion_matrix(y_test, y_pred))
+# Calculate and print R-squared
+print(____.____(____, ____))
