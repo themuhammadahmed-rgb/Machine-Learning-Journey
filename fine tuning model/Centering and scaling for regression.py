@@ -1,13 +1,16 @@
-# Import StandardScaler
-from sklearn.preprocessing import StandardScaler
-
-# Create pipeline steps
-steps = [("scaler", StandardScaler()),
-         ("lasso", Lasso(alpha=0.5))]
-
-# Instantiate the pipeline
+# Build the steps
+steps = [("____", ____()),
+         ("____", ____())]
 pipeline = Pipeline(steps)
-pipeline.fit(X_train, y_train)
 
-# Calculate and print R-squared
-print(pipeline.score(X_test, y_test))
+# Create the parameter space
+parameters = {"____": np.____(____, ____, 20)}
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, 
+                                                    random_state=21)
+
+# Instantiate the grid search object
+cv = ____(____, param_grid=____)
+
+# Fit to the training data
+cv.____(____, ____)
+print(cv.best_score_, "\n", cv.best_params_)
