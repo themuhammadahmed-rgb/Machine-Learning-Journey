@@ -1,6 +1,6 @@
 # Build the steps
-steps = [("____", ____()),
-         ("____", ____())]
+steps = [("scaler", StandardScaler()),
+         ("lasso", Lasso(alpha=0.5))]
 pipeline = Pipeline(steps)
 
 # Create the parameter space
