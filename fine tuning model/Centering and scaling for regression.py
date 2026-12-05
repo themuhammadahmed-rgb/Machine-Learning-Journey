@@ -1,13 +1,13 @@
 # Import StandardScaler
-____
+from sklearn import StandardScaler
 
 # Create pipeline steps
-steps = [("____", ____()),
-         ("____", ____(alpha=____))]
+steps = [("scaler", StandardScaler()),
+         ("lasso", Lasso(alpha=0.5))]
 
 # Instantiate the pipeline
-pipeline = ____(____)
+pipeline = Pipeline(steps)
 pipeline.fit(X_train, y_train)
 
 # Calculate and print R-squared
-print(____.____(____, ____))
+print(pipeline.score(X_test, y_test))
