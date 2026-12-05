@@ -1,5 +1,5 @@
 # Import StandardScaler
-from sklearn import StandardScaler
+from sklearn.preprocessing import StandardScaler
 
 # Create pipeline steps
 steps = [("scaler", StandardScaler()),
@@ -9,5 +9,5 @@ steps = [("scaler", StandardScaler()),
 pipeline = Pipeline(steps)
 pipeline.fit(X_train, y_train)
 
-# Calculate and print R-squared
+# Calculate and print R-squared
 print(pipeline.score(X_test, y_test))
