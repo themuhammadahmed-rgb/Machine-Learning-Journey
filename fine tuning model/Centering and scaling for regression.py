@@ -1,16 +1,16 @@
 # Build the steps
 steps = [("scaler", StandardScaler()),
-         ("lasso", Lasso(alpha=0.5))]
+         ("logreg", LogisticRegression(alpha=0.5))]
 pipeline = Pipeline(steps)
 
 # Create the parameter space
-parameters = {"____": np.____(____, ____, 20)}
+parameters = {"alpha": np.linspace(0.00001, 1, 20)}
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, 
                                                     random_state=21)
 
 # Instantiate the grid search object
-cv = ____(____, param_grid=____)
+cv = GridSearchCV(pipeline, param_grid=parameters)
 
 # Fit to the training data
-cv.____(____, ____)
+cv.fit(X_train, y_train)
 print(cv.best_score_, "\n", cv.best_params_)
