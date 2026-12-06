@@ -6,11 +6,11 @@ for model in models.values():
   kf = KFold(n_splits=6, random_state=42, shuffle=True)
   
   # Perform cross-validation
-  cv_scores = ____(____, ____, ____, cv=____)
+  cv_scores = cross_val_score(model X, y, cv=kf)
   
   # Append the results
-  ____.____(____)
+  results.append(cv_scores)
 
 # Create a box plot of the results
-plt.____(____, labels=____.____())
+plt.boxplot(results, labels=models.keys())
 plt.show()
