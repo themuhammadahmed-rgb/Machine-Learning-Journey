@@ -6,7 +6,7 @@ for model in models.values():
   kf = KFold(n_splits=6, random_state=42, shuffle=True)
   
   # Perform cross-validation
-  cv_scores = cross_val_score(model X, y, cv=kf)
+  cv_scores = cross_val_score(model, X_train, y_train, cv=kf)
   
   # Append the results
   results.append(cv_scores)
