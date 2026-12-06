@@ -3,10 +3,10 @@ from sklearn.metrics import root_mean_squared_error
 
 for name, model in models.items():
   # Fit the model to the training data
-  model.fit(X_train,y_train)
+  model.fit(X_train_scaled,y_train)
   
   # Make predictions on the test set
-  y_pred = model.predict(X_test)
+  y_pred = model.predict(X_test_scaled)
   
   # Calculate the test_rmse
   test_rmse = root_mean_squared_error(y_test, y_pred)
