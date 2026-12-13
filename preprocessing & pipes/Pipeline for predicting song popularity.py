@@ -1,6 +1,6 @@
 # Create steps
 steps = [
-    ("imp_mean", SimpleImputer(strategy="mean")),
+    ("imp_mean", SimpleImputer()),
     ("scaler", StandardScaler()),
     ("logreg", LogisticRegression())
 ]
